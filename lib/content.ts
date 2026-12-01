@@ -1,24 +1,152 @@
-// Everything the gallery shows lives here. Edit text, swap images or add contact links in this file.
+// Everything the gallery shows lives here. Edit text, swap images or contact details in this file.
 
 export const artist = {
   name: "Subham Maharana",
   role: "3D artist · BVA, 4th year",
-  // Contact details were not in the source material. Replace these placeholders before publishing.
-  email: "subham@example.com",
-  links: [
-    { label: "Instagram", href: "https://instagram.com/" },
-    { label: "ArtStation", href: "https://artstation.com/" },
-    { label: "LinkedIn", href: "https://linkedin.com/" },
-  ],
+  email: "subhammaharana676@gmail.com",
+}
+
+export const katana = {
+  name: "Kazekiri",
+  kanji: "風切",
+  meaning: "wind-cutter", // 風 kaze, wind · 切 kiri, cut
 }
 
 export const project = {
-  title: "Japanese Katana",
+  title: "Kazekiri",
+  kind: "Japanese katana",
   kicker: "SOM Project · Forged Weapon Design",
   discipline: "3D modelling & visualization",
   software: "Blender",
   year: "2026",
 }
+
+// Facts read from the exported model itself.
+export const modelStats: [string, string][] = [
+  ["Objects", "3: sword, saya, stand"],
+  ["Vertices", "≈ 84,000 as exported"],
+  ["Materials", "7: steel, copper, cord, underlay, grip, lacquer, hardwood"],
+  ["Textures", "9 maps, 1K"],
+  ["Software", "Blender"],
+]
+
+// The five stages of the project, as Subham presented them.
+export const stages: { title: string; image: string; points: string[] }[] = [
+  {
+    title: "Form and proportion",
+    image: "/works/clay-form-sm.webp",
+    points: [
+      "The model studies the relationship between blade, handle, guard and saya.",
+      "Separate components make the object's construction legible.",
+      "A display stand presents the assembled forms together.",
+    ],
+  },
+  {
+    title: "Why katana?",
+    image: "/works/inspiration-sm.webp",
+    points: [
+      "It balances simplicity, functionality and craftsmanship.",
+      "It allows material exploration: forged steel, wood, leather and cord wrapping, and metal fittings.",
+      "I'm an otaku, and the katana has always been an emotion for me. Its simple yet powerful form and precision made it the subject to explore in Blender.",
+    ],
+  },
+  {
+    title: "UV mapping",
+    image: "/works/uv-islands-sm.webp",
+    points: [
+      "UV islands organise the model's surfaces for texturing.",
+      "The Blender workspace shows the map alongside the selected model.",
+      "Mapping prepares the individual forms for material and surface detail.",
+    ],
+  },
+  {
+    title: "Material nodes",
+    image: "/works/material-nodes-sm.webp",
+    points: [
+      "The node setup defines the handle's surface appearance.",
+      "Connected shader nodes control how material properties combine.",
+      "The Blender view links the modelled object with its material graph.",
+    ],
+  },
+  {
+    title: "Final output",
+    image: "/works/final-sm.webp",
+    points: [
+      "The finished render brings the modelled components together.",
+      "Material and lighting choices reveal the object's surface details.",
+      "The result presents a traditional form as a contemporary digital design study.",
+    ],
+  },
+]
+
+// Anatomy markers for the 3D viewer. Positions are in the model's own space (metres, before display scale).
+export type Part = {
+  id: string
+  name: string
+  jp: string
+  on: "sword" | "saya" | "stand"
+  at: [number, number, number]
+  text: string
+}
+
+export const parts: Part[] = [
+  {
+    id: "kissaki",
+    name: "Kissaki",
+    jp: "切先",
+    on: "sword",
+    at: [-0.49, 0.352, -0.06],
+    text: "The tip. The blade's curve carries all the way out to here.",
+  },
+  {
+    id: "hamon",
+    name: "Hamon",
+    jp: "刃文",
+    on: "sword",
+    at: [-0.18, 0.356, -0.06],
+    text: "The temper line. On Kazekiri it is a cloudy band of light across dark forged steel, built as a procedural material.",
+  },
+  {
+    id: "tsuba",
+    name: "Tsuba",
+    jp: "鍔",
+    on: "sword",
+    at: [0.2, 0.349, -0.06],
+    text: "The guard: a pierced copper ring with polished silver cherry branches threaded through the openings.",
+  },
+  {
+    id: "tsuka",
+    name: "Tsuka",
+    jp: "柄",
+    on: "sword",
+    at: [0.36, 0.352, -0.06],
+    text: "The grip: plum tsuka-ito cord wrapped over a gold underlay, which leaves the diamond pattern. Its surface comes from the material-node setup.",
+  },
+  {
+    id: "saya",
+    name: "Saya",
+    jp: "鞘",
+    on: "saya",
+    at: [-0.12, 0.2, 0],
+    text: "The scabbard: dark lacquer with hand-drawn sakura branches in pink, finished with a copper end cap.",
+  },
+  {
+    id: "sageo",
+    name: "Sageo",
+    jp: "下緒",
+    on: "saya",
+    at: [0.24, 0.235, 0],
+    text: "The black cord knotted around the saya near its mouth.",
+  },
+  {
+    id: "kake",
+    name: "Katana-kake",
+    jp: "刀掛け",
+    on: "stand",
+    at: [0.0, 0.07, 0.03],
+    text: "The display stand in varnished hardwood. It presents the assembled forms together, the way the project set out to.",
+  },
+]
 
 export type Work = {
   id: string
@@ -44,7 +172,7 @@ export const works: Work[] = [
   {
     id: "hero",
     ...w("hero"),
-    title: "Katana on its stand",
+    title: "Kazekiri on its stand",
     sub: "Final render · three-quarter view",
     aspect: 16 / 9,
     hall: 2,
@@ -54,7 +182,7 @@ export const works: Work[] = [
     brief: "Present the finished katana as one object: blade, tsuka, tsuba and saya resting together on a display stand.",
     idea: "A low three-quarter camera and a single soft key light let the blade's curve lead the eye from the kissaki to the copper kashira.",
     result: "The hero image of the project and the cover of the presentation.",
-    facts: [["Stage", "Final output"], ["Software", "Blender · Cycles"], ["Format", "1920 × 1080"]],
+    facts: [["Stage", "Final output"], ["Software", "Blender"], ["Format", "1920 × 1080"]],
   },
   {
     id: "final",
@@ -69,7 +197,7 @@ export const works: Work[] = [
     brief: "Show the full silhouette and proportion of the sword, the saya and the stand in one clean read.",
     idea: "A side-on camera under a spotlight, with the floor falling away into black, the way a museum would light a single piece.",
     result: "The finished render brings the modelled components together and shows the whole silhouette.",
-    facts: [["Stage", "Final output"], ["Software", "Blender · Cycles"], ["Lighting", "Area + spot"]],
+    facts: [["Stage", "Final output"], ["Software", "Blender"], ["Lighting", "Three area lights"]],
   },
   {
     id: "hamon",
@@ -190,7 +318,7 @@ export const works: Work[] = [
     brief: "Keep the map and the model readable side by side.",
     idea: "The Blender workspace shows the map next to the selected mesh, with vertex groups for each part of the wrap.",
     result: "A clean layout that made the texturing pass faster.",
-    facts: [["Stage", "UV mapping"], ["Mode", "Edit mode"], ["Software", "Blender"]],
+    facts: [["Stage", "UV mapping"], ["Mode", "Edit mode"], ["Vertex groups", "Left upper · Upper right · Down right · Down left"]],
   },
   {
     id: "material-nodes",
@@ -261,7 +389,7 @@ export const stops: Stop[] = [
     kind: "intro",
     pos: [0, 1.68, 4.4],
     look: [0, 1.3, -2],
-    title: "Japanese Katana",
+    title: "Kazekiri",
     sub: "Hall I · The Blade",
     hall: 1,
   },

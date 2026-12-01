@@ -213,18 +213,19 @@ function HallOneWalls() {
       const body = fontVar("--font-body", "sans-serif")
       const jp = fontVar("--font-jp", "serif")
       ctx.fillStyle = ink.sakura
-      ctx.font = `600 360px ${jp}`
       ctx.textBaseline = "top"
-      ctx.fillText("刀", 40, 40)
+      ctx.font = `600 300px ${jp}`
+      ctx.fillText("風切", 30, 60)
       ctx.fillStyle = ink.washi
       ctx.font = `800 170px ${display}`
-      ctx.fillText("JAPANESE", 40, 500)
+      ctx.fillText("KAZEKIRI", 40, 500)
       ctx.fillStyle = ink.sakura
-      ctx.fillText("KATANA", 40, 670)
+      ctx.font = `700 96px ${display}`
+      ctx.fillText("JAPANESE KATANA", 44, 690)
       ctx.fillStyle = ink.washi
       ctx.globalAlpha = 0.75
       ctx.font = `500 46px ${body}`
-      const lines = ["3D modelling & visualization", "SOM Project · Forged Weapon Design", "Subham Maharana · BVA, 4th year"]
+      const lines = ["“Wind-cutter” · 3D model in Blender", "SOM Project · Forged Weapon Design", "Subham Maharana · BVA, 4th year"]
       lines.forEach((l, i) => ctx.fillText(l, 44, 900 + i * 66))
       ctx.globalAlpha = 0.35
       ctx.fillRect(44, 1140, w - 120, 2)

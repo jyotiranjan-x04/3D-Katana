@@ -2,10 +2,11 @@
 import { useProgress } from "@react-three/drei"
 import dynamic from "next/dynamic"
 import { useEffect, useRef, useState } from "react"
-import { artist, CORRIDOR, KATANA_POS, OPENING, PARTITIONS, project, stops, works, workStopIndex } from "@/lib/content"
+import { artist, CORRIDOR, katana, KATANA_POS, OPENING, PARTITIONS, project, stages, stops, works, workStopIndex } from "@/lib/content"
 import { goTo, LAST, Panel, rig, step, useGallery } from "@/lib/store"
 
 const Scene = dynamic(() => import("./scene/Scene"), { ssr: false })
+const Viewer = dynamic(() => import("./viewer/Viewer"), { ssr: false })
 
 const Arrow = ({ dir = "right" }: { dir?: "right" | "left" | "out" }) => (
   <svg viewBox="0 0 20 20" aria-hidden="true" className={`arrow arrow-${dir}`}>
@@ -46,6 +47,7 @@ function Header() {
   const panel = useGallery((s) => s.panel)
   const open = useGallery((s) => s.open)
   const close = useGallery((s) => s.close)
+  const openViewer = useGallery((s) => s.openViewer)
   const items: [string, Panel][] = [
     ["Works", { type: "works" }],
     ["About", { type: "about" }],
@@ -79,6 +81,9 @@ function Header() {
             {label}
           </button>
         ))}
+        <button type="button" className="nav-a nav-3d" onClick={openViewer}>
+          View in 3D
+        </button>
       </nav>
       <button type="button" className="menu-btn panel" onClick={() => open({ type: "menu" })}>
         Menu
@@ -92,6 +97,7 @@ function Intro() {
   const stop = useGallery((s) => s.stop)
   const ready = useGallery((s) => s.ready)
   const panel = useGallery((s) => s.panel)
+  const openViewer = useGallery((s) => s.openViewer)
   const on = stop === 0 && ready && !panel
   // the first reveal waits for the cut and the camera; later returns are quick
   const [first, setFirst] = useState(true)
@@ -107,15 +113,17 @@ function Intro() {
     >
       <h1>
         <span className="ln">
-          <span>Japanese</span>
+          <span>{katana.name}</span>
         </span>
-        <span className="ln">
-          <em>Katana</em>
+        <span className="ln ln-sub">
+          <em>
+            <span lang="ja">{katana.kanji}</span> Japanese katana
+          </em>
         </span>
       </h1>
       <p className="lead">
-        A walk-through gallery of a katana I modelled, textured and rendered in Blender, from the first clay pass to the final
-        image.
+        A walk-through gallery of {katana.name}, the &ldquo;{katana.meaning}&rdquo;, a katana I modelled, textured and rendered
+        in Blender, from the first clay pass to the final image.
       </p>
       <p className="meta">
         <span>{artist.name}</span>
@@ -125,6 +133,9 @@ function Intro() {
       <div className="intro-actions">
         <button type="button" className="btn" onClick={() => goTo(1)}>
           Enter the gallery <Arrow />
+        </button>
+        <button type="button" className="btn btn-ghost" onClick={openViewer}>
+          View in 3D
         </button>
         <span className="hint">Scroll or swipe to walk · drag to look</span>
       </div>
@@ -137,15 +148,16 @@ function StopCard() {
   const settled = useGallery((s) => s.settled)
   const panel = useGallery((s) => s.panel)
   const open = useGallery((s) => s.open)
+  const openViewer = useGallery((s) => s.openViewer)
   const s = stops[stop]
   const on = stop > 0 && settled && !panel
   const action = () => {
     if (s.kind === "work") open({ type: "work", index: s.work! })
     else if (s.kind === "end") open({ type: "contact" })
-    else if (s.kind === "katana") open({ type: "about" })
+    else if (s.kind === "katana") openViewer()
     else step(1)
   }
-  const actionLabel = s.kind === "work" ? "View work" : s.kind === "end" ? "Get in touch" : s.kind === "katana" ? "About the project" : "Walk in"
+  const actionLabel = s.kind === "work" ? "View work" : s.kind === "end" ? "Get in touch" : s.kind === "katana" ? "View in 3D" : "Walk in"
   return (
     <div className={on ? "card panel" : "card panel off"} data-hall={s.hall} aria-live="polite" {...(!on ? { inert: true } : {})}>
       <div className="card-in" key={stop}>
@@ -350,22 +362,21 @@ function WorkPanel({ index }: { index: number }) {
 
 function WorksPanel() {
   const close = useGallery((s) => s.close)
+  const openViewer = useGallery((s) => s.openViewer)
   return (
     <div className="page">
       <h2>Works</h2>
-      <p className="lead">Twelve pieces in two halls, plus the katana itself in the first. Pick one to walk straight to it.</p>
+      <p className="lead">
+        Twelve pieces in two halls, plus {katana.name} itself in the first. Pick one to walk straight to it.
+      </p>
       <ul className="rows">
         <li>
-          <button
-            type="button"
-            onClick={() => {
-              close()
-              goTo(1)
-            }}
-          >
-            <span className="row-k">刀</span>
-            <strong>The katana</strong>
-            <span>Hall I · 3D model</span>
+          <button type="button" onClick={openViewer}>
+            <span className="row-k" lang="ja">
+              {katana.kanji}
+            </span>
+            <strong>{katana.name} in 3D</strong>
+            <span>Hall I · orbit the model</span>
             <Arrow />
           </button>
         </li>
@@ -393,6 +404,7 @@ function WorksPanel() {
 
 function AboutPanel() {
   const open = useGallery((s) => s.open)
+  const openViewer = useGallery((s) => s.openViewer)
   return (
     <div className="page">
       <h2>{artist.name}</h2>
@@ -402,23 +414,35 @@ function AboutPanel() {
       </p>
       <figure className="fig">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/works/hero.webp" alt="The finished katana resting on its wooden stand" />
+        <img src="/works/hero.webp" alt={`${katana.name}, the finished katana, resting on its wooden stand`} />
       </figure>
       <div className="text">
         <p>
-          <strong>Japanese Katana</strong> is my SOM project in forged weapon design. It studies how the blade, handle, guard and
-          saya relate to each other. Each component is modelled separately so the construction stays readable, and a display
-          stand brings them together.
-        </p>
-        <p>
-          I chose the katana because it balances simplicity, function and craft. It also let me study several surfaces in one
-          object: forged steel, wood, cord wrapping and metal fittings.
-        </p>
-        <p>
-          And honestly, I&apos;m an otaku. The katana has always meant a lot to me, and its simple, powerful form made it the
-          subject I most wanted to explore in 3D.
+          <strong>{katana.name}</strong> (<span lang="ja">{katana.kanji}</span>, &ldquo;{katana.meaning}&rdquo;) is my SOM
+          project in forged weapon design. It studies how the blade, handle, guard and saya relate to each other. Each component
+          is modelled separately so the construction stays readable, and a display stand brings them together.
         </p>
       </div>
+      <h3 className="sec">How it was made</h3>
+      <ol className="stages">
+        {stages.map((p) => (
+          <li key={p.title}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={p.image} alt="" loading="lazy" />
+            <div>
+              <h4>{p.title}</h4>
+              <ul>
+                {p.points.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <button type="button" className="btn btn-ghost" onClick={openViewer}>
+        Orbit {katana.name} in 3D
+      </button>
       <dl className="facts">
         <div>
           <dt>Discipline</dt>
@@ -449,20 +473,11 @@ function ContactPanel() {
     <div className="page">
       <h2>Let&apos;s make something</h2>
       <p className="lead">
-        Open to internships, freelance modelling and collaborations on props, weapons and product visualization.
+        For projects, collaborations or a conversation about the work, write to me directly.
       </p>
       <a className="mail" href={`mailto:${artist.email}`}>
         {artist.email}
       </a>
-      <ul className="socials">
-        {artist.links.map((l) => (
-          <li key={l.label}>
-            <a className="link" href={l.href} target="_blank" rel="noreferrer">
-              {l.label} <Arrow dir="out" />
-            </a>
-          </li>
-        ))}
-      </ul>
     </div>
   )
 }
@@ -470,11 +485,15 @@ function ContactPanel() {
 function MenuPanel() {
   const open = useGallery((s) => s.open)
   const close = useGallery((s) => s.close)
+  const openViewer = useGallery((s) => s.openViewer)
   return (
     <div className="page">
       <nav className="menu-list" aria-label="Menu">
         <button type="button" onClick={close}>
           Gallery
+        </button>
+        <button type="button" onClick={openViewer}>
+          View in 3D
         </button>
         <button type="button" onClick={() => open({ type: "works" })}>
           Works
@@ -548,7 +567,7 @@ function Fallback() {
   return (
     <main className="fallback">
       <h1>
-        Japanese <em>Katana</em>
+        {katana.name} <em>Japanese katana</em>
       </h1>
       <p className="lead">Your browser can&apos;t show the 3D gallery, so here are the works as a list.</p>
       <ul className="fb-grid">
@@ -597,6 +616,12 @@ export default function Experience() {
       <StopCard />
       <Plan />
       <Drawer />
+      <ViewerLayer />
     </div>
   )
+}
+
+function ViewerLayer() {
+  const on = useGallery((s) => s.viewer)
+  return on ? <Viewer /> : null
 }

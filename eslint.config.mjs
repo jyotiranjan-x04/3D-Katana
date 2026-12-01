@@ -7,7 +7,7 @@ const eslintConfig = defineConfig([
   ...nextTs,
   {
     // three.js objects are mutated every frame inside useFrame; that is how React Three Fiber is meant to be used
-    files: ["components/scene/**"],
+    files: ["components/scene/**", "components/viewer/**"],
     rules: {
       "react-hooks/immutability": "off",
       "react-hooks/refs": "off",

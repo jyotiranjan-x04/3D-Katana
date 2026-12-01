@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { Barlow, Barlow_Condensed } from "next/font/google"
 import "./globals.css"
+import "./viewer.css"
 
 const display = Barlow_Condensed({
   variable: "--font-display",
@@ -15,12 +16,12 @@ const body = Barlow({
 })
 
 export const metadata: Metadata = {
-  title: "Subham Maharana · Japanese Katana",
+  title: "Kazekiri · Subham Maharana",
   description:
     "A walk-through 3D gallery of a Japanese katana modelled, textured and rendered in Blender by Subham Maharana, BVA 4th year.",
   openGraph: {
-    title: "Subham Maharana · Japanese Katana",
-    description: "Walk through a 3D gallery of a katana modelled in Blender.",
+    title: "Kazekiri · Subham Maharana",
+    description: "Walk through a 3D gallery of Kazekiri, a katana modelled in Blender, and orbit the model.",
     images: ["/works/hero.webp"],
   },
 }

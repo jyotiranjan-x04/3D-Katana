@@ -93,6 +93,8 @@ function Lights() {
 export default function Scene() {
   const [high, setHigh] = useState(true)
   const [dpr, setDpr] = useState(1.5)
+  // the gallery stops rendering while the 3D viewer has the screen
+  const viewer = useGallery((s) => s.viewer)
   useEffect(() => {
     // phones and small screens skip the mirror floor and the heavier post effects
     const small = window.matchMedia("(max-width: 809px), (pointer: coarse)").matches
@@ -105,6 +107,7 @@ export default function Scene() {
   return (
     <Canvas
       shadows
+      frameloop={viewer ? "never" : "always"}
       dpr={[1, dpr]}
       gl={{ antialias: false, powerPreference: "high-performance" }}
       camera={{ fov: 52, near: 0.05, far: 80, position: [0, 1.75, 6.2] }}

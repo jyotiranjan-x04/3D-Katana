@@ -24,7 +24,7 @@ export function CameraRig() {
   useEffect(() => {
     const el = window
     const canvas = gl.domElement
-    const blocked = () => !!useGallery.getState().panel
+    const blocked = () => !!useGallery.getState().panel || useGallery.getState().viewer
     let dragging = false,
       lx = 0,
       ly = 0,

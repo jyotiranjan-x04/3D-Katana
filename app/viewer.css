@@ -1,0 +1,447 @@
+/* Secondary button, intro sub-line, the About stages and the 3D viewer. Uses the tokens from globals.css. */
+
+.btn-ghost {
+  background: none;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.btn-ghost:hover {
+  background: oklch(0.72 0.115 12 / 0.12);
+  box-shadow: inset 0 0 0 1px var(--sakura);
+}
+.btn-ghost::before {
+  display: none;
+}
+.intro .ln-sub {
+  font-size: 0.4em;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  margin-top: 0.25em;
+}
+.intro .ln-sub [lang="ja"] {
+  font-family: var(--font-jp);
+  letter-spacing: 0;
+  margin-right: 0.3em;
+}
+.nav-3d {
+  color: var(--sakura-hi);
+}
+
+/* ---------- about: the five stages ---------- */
+.sec {
+  margin: 18px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  text-transform: uppercase;
+}
+.stages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 20px;
+}
+.stages > li {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.stages img {
+  width: 112px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+.stages h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  text-transform: uppercase;
+  color: var(--sakura-hi);
+}
+.stages ul {
+  margin: 0;
+  padding-left: 1.1em;
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 60ch;
+}
+.stages ul li::marker {
+  color: var(--sakura);
+}
+
+/* ---------- 3D viewer ---------- */
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  background: radial-gradient(ellipse 70% 60% at 50% 58%, oklch(0.27 0.04 15) 0%, oklch(0.17 0.02 18) 45%, var(--sumi) 100%);
+  animation: iris 0.9s var(--ease) both;
+}
+@keyframes iris {
+  from {
+    clip-path: circle(0% at 50% 55%);
+  }
+  to {
+    clip-path: circle(150% at 50% 55%);
+  }
+}
+.viewer-stage {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+}
+.viewer-stage:active {
+  cursor: grabbing;
+}
+.viewer-stage canvas {
+  opacity: 0;
+  transition: opacity 0.8s var(--ease) 0.2s;
+}
+.viewer.ready .viewer-stage canvas {
+  opacity: 1;
+}
+.v-load {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font-family: var(--font-jp);
+  font-size: 64px;
+  color: var(--sakura);
+  animation: breathe 2.4s ease-in-out infinite;
+}
+.v-head {
+  position: absolute;
+  top: 24px;
+  left: var(--gutter);
+  pointer-events: none;
+}
+.v-head h2 {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(44px, 5vw, 76px);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+.v-kanji {
+  font-family: var(--font-jp);
+  font-weight: 600;
+  font-size: 0.62em;
+  color: var(--sakura);
+}
+.v-head p {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.v-close {
+  position: absolute;
+  top: 24px;
+  right: var(--gutter);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sakura);
+  color: var(--action-ink);
+  cursor: pointer;
+  transition: transform 0.5s var(--ease), background-color 0.2s;
+}
+.v-close svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.5s var(--ease);
+}
+.v-close:hover {
+  background: var(--sakura-hi);
+  transform: scale(1.06);
+}
+.v-close:hover svg {
+  transform: rotate(90deg);
+}
+.v-info {
+  position: absolute;
+  right: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 320px;
+  padding: 20px 20px 10px;
+}
+.v-part {
+  display: grid;
+  gap: 10px;
+  animation: settle-up 0.6s var(--ease) both;
+}
+.v-jp {
+  font-family: var(--font-jp);
+  font-size: 40px;
+  line-height: 1;
+  color: var(--sakura);
+}
+.v-part h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 34px;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.v-part p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.v-part p em {
+  font-style: normal;
+  color: var(--sakura-hi);
+}
+.v-part .facts {
+  margin-top: 4px;
+}
+.v-part .facts dd {
+  max-width: 62%;
+}
+.v-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.v-bar {
+  position: absolute;
+  left: 50%;
+  bottom: var(--gutter);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  max-width: calc(100% - var(--gutter) * 2);
+}
+.seg {
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+}
+.seg button,
+.v-tool {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: background-color 0.25s var(--ease), color 0.2s;
+}
+.seg button:hover,
+.v-tool:hover {
+  color: var(--ink);
+}
+.seg button[aria-pressed="true"] {
+  background: var(--sakura);
+  color: var(--action-ink);
+}
+.v-tool {
+  border: 1px solid var(--line);
+}
+.v-tool[aria-pressed="true"] {
+  color: var(--sakura-hi);
+  border-color: oklch(0.72 0.115 12 / 0.6);
+}
+.v-hint {
+  position: absolute;
+  left: var(--gutter);
+  bottom: calc(var(--gutter) + 14px);
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+/* part markers floating on the model */
+.marker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.marker i {
+  display: block;
+  width: 11px;
+  height: 11px;
+  background: var(--washi);
+  border: 2px solid var(--sakura);
+  transform: rotate(45deg);
+  box-shadow: 0 2px 10px oklch(0.1 0.02 15 / 0.6);
+  transition: transform 0.35s var(--ease), background-color 0.2s;
+}
+.marker::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid var(--sakura);
+  transform: rotate(45deg);
+  opacity: 0;
+  animation: ping 2.4s var(--ease) infinite;
+}
+@keyframes ping {
+  0% {
+    opacity: 0.8;
+    transform: rotate(45deg) scale(0.5);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: rotate(45deg) scale(1.4);
+  }
+}
+.marker span {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 2px);
+  transform: translate(-50%, 4px);
+  padding: 4px 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.35s var(--ease);
+}
+.marker:hover span,
+.marker:focus-visible span,
+.marker.on span {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.marker:hover i,
+.marker.on i {
+  background: var(--sakura);
+  transform: rotate(45deg) scale(1.25);
+}
+.marker.on::before {
+  animation: none;
+}
+
+@media (max-width: 809px) {
+  .v-head {
+    top: 14px;
+  }
+  .v-head p {
+    font-size: 13px;
+  }
+  .v-close {
+    top: 14px;
+    width: 44px;
+    height: 44px;
+  }
+  .v-info {
+    left: var(--gutter);
+    right: var(--gutter);
+    top: auto;
+    bottom: 84px;
+    width: auto;
+    transform: none;
+    padding: 14px 14px 4px;
+    max-height: 38vh;
+    overflow: auto;
+  }
+  .v-info .facts {
+    display: none;
+  }
+  .v-jp {
+    font-size: 28px;
+  }
+  .v-part h3 {
+    font-size: 26px;
+  }
+  .v-part p {
+    font-size: 14px;
+  }
+  .v-bar {
+    bottom: 14px;
+    left: var(--gutter);
+    right: var(--gutter);
+    transform: none;
+    overflow-x: auto;
+    gap: 4px;
+  }
+  .seg button,
+  .v-tool {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .v-hint {
+    display: none;
+  }
+  .stages > li {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .stages img {
+    width: 72px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewer {
+    animation: fade 0.3s both;
+  }
+  .marker::before {
+    animation: none;
+  }
+  .v-part {
+    animation: fade 0.3s both;
+  }
+}
+
+.markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.markers .marker {
+  position: absolute;
+  left: -15px;
+  top: -15px;
+  pointer-events: auto;
+  visibility: hidden;
+  will-change: transform;
+}
+.markers .marker[data-on="1"] {
+  visibility: visible;
+}
+.viewer:not(.ready) .markers {
+  display: none;
+}

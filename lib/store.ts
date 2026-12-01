@@ -9,6 +9,9 @@ type State = {
   panel: Panel
   ready: boolean
   hovered: number // work index under the pointer, -1 when none
+  viewer: boolean // the full-screen 3D view of the katana
+  openViewer: () => void
+  closeViewer: () => void
   setStop: (s: number, settled: boolean) => void
   open: (p: Panel) => void
   close: () => void
@@ -22,6 +25,9 @@ export const useGallery = create<State>((set) => ({
   panel: null,
   ready: false,
   hovered: -1,
+  viewer: false,
+  openViewer: () => set({ viewer: true, panel: null, hovered: -1 }),
+  closeViewer: () => set({ viewer: false }),
   setStop: (stop, settled) => set({ stop, settled }),
   open: (panel) => set({ panel }),
   close: () => set({ panel: null }),
